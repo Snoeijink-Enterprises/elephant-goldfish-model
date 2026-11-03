@@ -131,12 +131,16 @@ def test_marketplace_resolves_shared_package(path: str) -> None:
     assert entry["category"] == "Productivity"
 
 
+# Fork change: every Claude adapter may call the Jev MCP tools (Snoeijink Enterprises, see FORK.md).
+JEV_TOOLS = {"mcp__jev__jev_find_files", "mcp__jev__jev_find_docs", "mcp__jev__jev_triage_output", "mcp__jev__jev_decide"}
+
+
 @pytest.mark.parametrize("name", REVIEWERS)
 def test_claude_reviewers_are_read_only_with_fresh_context(name: str) -> None:
   adapter = ROOT / ".claude-plugin/agents" / f"{name}.md"
   config = frontmatter(adapter)
   assert isinstance(config["tools"], list)
-  assert set(config["tools"]) == {"Read", "Grep", "Glob"}
+  assert set(config["tools"]) == {"Read", "Grep", "Glob"} | JEV_TOOLS
   assert config["model"] == "inherit"
   assert config["omitClaudeMd"] is True
   assert "memory" not in config
@@ -150,7 +154,7 @@ def test_claude_reviewers_are_read_only_with_fresh_context(name: str) -> None:
 def test_claude_synthesizer_adapter_is_tool_restricted() -> None:
   adapter = ROOT / ".claude-plugin/agents/synthesizer.md"
   config = frontmatter(adapter)
-  assert set(config["tools"]) == {"Agent", "Read", "Grep", "Glob", "Write"}
+  assert set(config["tools"]) == {"Agent", "Read", "Grep", "Glob", "Write"} | JEV_TOOLS
   assert config["model"] == "inherit"
   assert "memory" not in config
   text = " ".join(adapter.read_text(encoding="utf-8").split())
@@ -172,7 +176,7 @@ def test_claude_synthesizer_adapter_is_tool_restricted() -> None:
 def test_claude_bootstrap_adapter_routes_to_skill() -> None:
   adapter = ROOT / ".claude-plugin/agents/bootstrap_orchestrator.md"
   config = frontmatter(adapter)
-  assert set(config["tools"]) == {"Agent", "Bash", "Read", "Grep", "Glob", "Write", "Edit"}
+  assert set(config["tools"]) == {"Agent", "Bash", "Read", "Grep", "Glob", "Write", "Edit"} | JEV_TOOLS
   assert config["model"] == "inherit"
   text = adapter.read_text()
   assert "${CLAUDE_PLUGIN_ROOT}/agents/bootstrap_orchestrator.md" in text

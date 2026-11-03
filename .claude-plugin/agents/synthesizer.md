@@ -2,7 +2,7 @@
 name: egm-synthesizer
 description: Intermediate Swarm Compiler and Aggregator coordinating parallel Goldfish reviewers, deduplicating findings, and compiling deliverable reports.
 license: Apache-2.0
-tools: [Agent, Read, Grep, Glob, Write]
+tools: [Agent, Read, Grep, Glob, Write, mcp__jev__jev_find_files, mcp__jev__jev_find_docs, mcp__jev__jev_triage_output, mcp__jev__jev_decide]
 model: inherit
 color: blue
 ---
@@ -20,3 +20,6 @@ names that folder. Do not create or change any other file, including the
 document under review. You cannot run shell commands or use MCP connectors.
 Resolve bundled personas and standards against `${CLAUDE_PLUGIN_ROOT}` and pass
 absolute paths to each reviewer.
+When the Jev tools (`mcp__jev__*`) are available, use them to pick the files and
+documents to read and to cut long output; verify each pick by reading it. They
+exist only in a repository that configures the `jev` MCP server.

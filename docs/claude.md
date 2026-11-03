@@ -116,7 +116,8 @@ mean the registered adapters failed to load; investigate other errors separately
 EGM maintains two agent directories:
 1. `agents/`: Contains canonical, harness-agnostic reviewer persona markdown prompts loaded by Antigravity and other harnesses.
 2. `.claude-plugin/agents/`: Contains Claude Code adapters. Reviewer adapters use
-   `omitClaudeMd: true` and `tools: [Read, Grep, Glob]`; the synthesizer and bootstrap
+   `omitClaudeMd: true` and `tools: [Read, Grep, Glob]` plus the four Jev tools
+   (fork change, see `FORK.md`); the synthesizer and bootstrap
    orchestrator have their own tool lists, described below.
 
 Because `.claude-plugin/plugin.json` explicitly lists the adapters in `"agents"`,
@@ -133,13 +134,14 @@ independent review, for example `egm:egm-zoom-out`. Do not fork the conversation
 or resume a previous reviewer. Provide only the task, target, persona/standard
 paths, and explicitly supplied Goldfish context; do not copy parent deliberation.
 
-Claude adapters in `.claude-plugin/agents/` declare `tools: [Read, Grep, Glob]`,
+Claude adapters in `.claude-plugin/agents/` declare `tools: [Read, Grep, Glob]`
+plus the four Jev MCP tools `mcp__jev__*` (fork change, see `FORK.md`),
 `model: inherit`, and `omitClaudeMd: true`. Each adapter reads its canonical
 persona from `agents/` through `${CLAUDE_PLUGIN_ROOT}`. Keep Claude tool names
 out of shared persona frontmatter: other hosts can interpret `tools` themselves.
 Reviewers cannot edit files or run shell commands, and no persistent `memory`
 is configured. The synthesizer adapter declares
-`tools: [Agent, Read, Grep, Glob, Write]` so it can spawn reviewers and write
+`tools: [Agent, Read, Grep, Glob, Write]` plus the Jev tools so it can spawn reviewers and write
 reports but cannot run shell commands or use the session's MCP connectors.
 A plugin subagent's `tools` field cannot restrict Write to specific paths, and
 Claude Code ignores `hooks` and `permissionMode` in plugin subagents. The

@@ -2,7 +2,7 @@
 name: egm-bootstrap-orchestrator
 description: Orchestrates directory README documentation, partitions subtrees, and coordinates worker subagents.
 license: Apache-2.0
-tools: [Agent, Bash, Read, Grep, Glob, Write, Edit]
+tools: [Agent, Bash, Read, Grep, Glob, Write, Edit, mcp__jev__jev_find_files, mcp__jev__jev_find_docs, mcp__jev__jev_triage_output, mcp__jev__jev_decide]
 model: inherit
 color: blue
 ---
@@ -17,3 +17,6 @@ When your prompt says to run `egm-bootstrap`, read
 use the `Skill` tool for EGM skills. When started as a worker
 (`is_worker=true`), return the JSON `subtree_index` payload that the skill
 specifies, not prose.
+When the Jev tools (`mcp__jev__*`) are available, use them to pick the files and
+documents to read and to cut long output; verify each pick by reading it. They
+exist only in a repository that configures the `jev` MCP server.
