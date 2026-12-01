@@ -15,6 +15,8 @@ description: >-
 
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
+If the repository's top folder has `.egm.json`, read
+`resources/project_config.md` and apply it.
 
 ## Overview
 
@@ -52,7 +54,9 @@ The caller or user provides exactly these parameters:
     block with SS-ID 'S1.12'"*), or `full file`.
 *   **`Reviewers`**: List of reviewer names (shortnames or paths).
 *   **`Standards`**: Mapping of reviewer names to standard names (shortnames or
-    paths).
+    paths). A reviewer can have more than one. If `.egm.json` sets
+    `review.standards` or `review.context`, add those files as
+    `resources/project_config.md` says.
 *   **`GoldfishContext`**: A reading list (source files, directories, or
     documentation URLs) fed to reviewers to establish their baseline. An empty
     list from the caller counts as provided; do not ask for it again. Some

@@ -12,3 +12,16 @@ When evaluating or exploring `egm-draft` interactively in chat, verify:
     draft before directory selection, and waits for the user to decide each
     one. Does not self-grade against
     the Zoom Out standard.
+-   **Project configuration** (see
+    [`resources/project_config.md`](../../resources/project_config.md)):
+    *   Without `.egm.json`, uses `references/design_doc.md` and probes for a
+        design directory at Step 6.2.
+    *   With `templates.draft`, drafts from that template in the same
+        section-by-section loop; a template section with no matching step is
+        drafted in the step of the nearest matched section above it, and the
+        approval gate names it.
+    *   With `run_folder`, reads `concepts_brief.md` from the run folder,
+        writes `design_draft.md` there, and asks which brief to use when
+        several run folders hold one.
+    *   With `designs_dir`, offers it as `[DiscoveredPath]` at Step 6.2 without
+        probing, and still presents the gate.

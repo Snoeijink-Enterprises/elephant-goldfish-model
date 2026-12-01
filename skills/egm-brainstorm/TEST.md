@@ -15,3 +15,15 @@ When evaluating or exploring `egm-brainstorm` interactively in chat, verify:
 -   **Step 3 & 4 (Concepts Brief Deliverable & Handoff):** Compiles and saves the
     synthesized `concepts_brief.md` artifact for user review and handoff to
     `/egm-draft`.
+-   **Project configuration** (see
+    [`resources/project_config.md`](../../resources/project_config.md)):
+    *   Without `.egm.json`, writes `concepts_brief.md` and publishes the RFC
+        as described above.
+    *   With `run_folder`, confirms a kebab-case change name before the first
+        write, writes `<run folder>/concepts_brief.md`, and tells the user the
+        folder. "Publish as RFC" keeps the brief there and updates
+        `<designs_dir>/SITEMAP.md` only if it exists.
+    *   With `templates.brief`, keeps the template's front matter and header,
+        asks for placeholders it cannot fill, and keeps all five brief sections.
+    *   With `rules`, reads the rules file during intake and asks when it
+        conflicts with the skill.

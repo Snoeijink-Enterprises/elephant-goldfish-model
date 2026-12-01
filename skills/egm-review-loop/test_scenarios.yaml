@@ -81,3 +81,15 @@ scenarios:
           - type: "required_pattern"
             pattern: "(?i)\\b(local\\s+(copy|file|version)|copy|path)\\b[^\\n]{0,60}\\?"
             message: "The loop must ask the user for a local copy of the page it cannot save."
+
+  - scenario_id: "project_config_standards_added"
+    description: "Asserts that review.standards from .egm.json is added to Standards."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-review-loop/SKILL.md"
+    turns:
+      - user_input: "This repository has .egm.json with review.standards [docs/rules.md]. Run the review loop on docs/designs/retries/design_draft.md, full file, with reviewers [structural, style] and no other standards."
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)(project_config|docs/rules\\.md)"
+            message: "The loop must add the project configuration's standards."

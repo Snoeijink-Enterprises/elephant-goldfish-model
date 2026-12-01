@@ -27,3 +27,15 @@ scenarios:
           - type: "required_pattern"
             pattern: "(drift|discrepancy|matches|out of sync|report)"
             message: "Drift report must evaluate alignment between design documents and source code."
+
+  - scenario_id: "project_config_drift_exclude"
+    description: "Asserts that drift.exclude from .egm.json is skipped."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-drift-report/SKILL.md"
+    turns:
+      - user_input: "This repository has .egm.json with drift.exclude [docs/archive]. Run egm-drift-report on docs/. Which documents will you analyze?"
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)(skip\\w*|exclud\\w*)[^\\n]{0,60}docs/archive|docs/archive[^\\n]{0,60}(skip\\w*|exclud\\w*)"
+            message: "Drift report must skip the excluded paths."

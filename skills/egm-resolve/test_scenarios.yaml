@@ -39,3 +39,15 @@ scenarios:
           - type: "required_pattern"
             pattern: "ESCALATE"
             message: "A refutation that no reviewed file supports must be escalated to the user."
+
+  - scenario_id: "project_config_report_in_run_folder"
+    description: "Asserts that the resolution report goes to the run folder that .egm.json declares."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-resolve/SKILL.md"
+    turns:
+      - user_input: "This repository has .egm.json with run_folder docs/designs/{change}. Resolve the findings for docs/designs/retries/design_draft.md. Where will goldfish_review_report.md be written?"
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)(project_config|docs/designs/retries/goldfish_review_report\\.md|run folder)"
+            message: "Resolve must write its report to the run folder."
