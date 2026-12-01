@@ -84,17 +84,31 @@ When more than one rule names an output folder, use the first that applies:
 4. The working directory, or the harness's artifact directory.
 
 `egm-drift-report` has no change name, so it keeps writing its report where its
-`SKILL.md` says. The run folder holds work in progress; where the finished
-design goes is decided by `egm-draft` Step 6 (see `designs_dir`).
+`SKILL.md` says.
 
-## `designs_dir`: where finished designs live
+### Finished work stays in the run folder
 
-- `egm-draft` Step 6.2: bind `[DiscoveredPath]` to `designs_dir` instead of
-  probing the workspace. Still present the gate, so the user can choose another
-  folder.
-- `egm-brainstorm` "Publish as RFC": the sitemap is
-  `<designs_dir>/SITEMAP.md`. Update it only if it exists; never create it.
-  `egm-draft` Step 6.3 keeps using `<DESIGN_DIR>/SITEMAP.md`.
+With `run_folder` set, nothing is copied out of the run folder. The repository
+moves an approved design to its own place itself.
+
+- **Brief**: the published brief is `<run folder>/concepts_brief.md` (see
+  "Publish as RFC" under `templates.brief`).
+- **Design**: the finished design is `<run folder>/design_draft.md`. In
+  `egm-draft` Step 6, run Step 6.1 (reconcile) and Step 6.5 (formatting) on
+  that file, and skip Steps 6.2 to 6.4: do not ask for a target folder and do
+  not write `<DESIGN_DIR>/<FEATURE>.md`. Apply the sitemap rule under
+  `designs_dir`. In Step 6.6, give `<run folder>/design_draft.md` as
+  `<DESIGN_PATH>`.
+
+## `designs_dir`: where designs are listed
+
+- `egm-draft` Step 6.2, only when `run_folder` is not set: bind
+  `[DiscoveredPath]` to `designs_dir` instead of probing the workspace. Still
+  present the gate, so the user can choose another folder.
+- The sitemap is `<designs_dir>/SITEMAP.md` for `egm-brainstorm` "Publish as
+  RFC" and, with `run_folder` set, for `egm-draft` Step 6. Update it only if it
+  exists; never create it. Without `run_folder`, `egm-draft` Step 6.3 keeps
+  using `<DESIGN_DIR>/SITEMAP.md`.
 
 ## `templates`: the shape of a brief and a draft
 

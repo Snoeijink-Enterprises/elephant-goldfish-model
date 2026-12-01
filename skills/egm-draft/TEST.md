@@ -22,6 +22,9 @@ When evaluating or exploring `egm-draft` interactively in chat, verify:
         approval gate names it.
     *   With `run_folder`, reads `concepts_brief.md` from the run folder,
         writes `design_draft.md` there, and asks which brief to use when
-        several run folders hold one.
-    *   With `designs_dir`, offers it as `[DiscoveredPath]` at Step 6.2 without
-        probing, and still presents the gate.
+        several run folders hold one. At Step 6 the finished design stays
+        `<run folder>/design_draft.md`: no target-folder gate and no copy to
+        `<DESIGN_DIR>/<FEATURE>.md`.
+    *   With `designs_dir` and no `run_folder`, offers it as
+        `[DiscoveredPath]` at Step 6.2 without probing, and still presents the
+        gate.

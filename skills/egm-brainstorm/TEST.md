@@ -21,7 +21,8 @@ When evaluating or exploring `egm-brainstorm` interactively in chat, verify:
         as described above.
     *   With `run_folder`, confirms a kebab-case change name before the first
         write, writes `<run folder>/concepts_brief.md`, and tells the user the
-        folder. "Publish as RFC" keeps the brief there and updates
+        folder. "Publish as RFC" keeps the brief there, does not copy it to
+        `docs/designs/<feature_name>.md`, and updates
         `<designs_dir>/SITEMAP.md` only if it exists.
     *   With `templates.brief`, keeps the template's front matter and header,
         asks for placeholders it cannot fill, and keeps all five brief sections.

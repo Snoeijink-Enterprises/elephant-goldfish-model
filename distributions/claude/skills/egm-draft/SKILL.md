@@ -255,7 +255,8 @@ any impactful decisions. Follow these guidelines:
 ### Step 6: Write Design Document Finalization
 
 When you are asked to write or save the design document, follow these rules
-strictly:
+strictly. If `.egm.json` sets `run_folder`, the design stays in the run folder:
+skip Steps 6.2 to 6.4 as `resources/project_config.md` says.
 
 1.  **Reconcile against the Predecessor Context**: Do not grade the draft
     against the Zoom Out standard here. The session that wrote the draft agrees
