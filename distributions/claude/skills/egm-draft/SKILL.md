@@ -13,6 +13,8 @@ description: >-
 
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
+If the repository's top folder has `.egm.json`, read
+`resources/project_config.md` and apply it.
 
 This skill guides the user through drafting a technical design document based on
 the aligned problem and requirements from the brainstorm phase.
@@ -146,7 +148,8 @@ this strict generation order:
     *   **Priority 1: Modern Ideation Brief (`concepts_brief.md`)**: Check for
         `concepts_brief.md` in `./concepts_brief.md`, the conversation artifact
         directory, or `scratch/concepts_brief.md`. If found, ingest and parse
-        the brief.
+        the brief. If `.egm.json` sets `run_folder`, check the run folder
+        first.
     *   **Priority 2: Discussion Summary (`discussion_summary.md`)**: If
         `concepts_brief.md` is not found, check for `discussion_summary.md` in
         `./discussion_summary.md`, the conversation artifact directory, or
@@ -171,7 +174,7 @@ this strict generation order:
     problem and user pain points.
 2.  **Draft Content**: Write "The Problem", "Overview", "Goals", and "Non-Goals"
     in clear, plain English Markdown following the design document template
-    (`references/design_doc.md`).
+    (`references/design_doc.md`, or `templates.draft` if `.egm.json` sets it).
 3.  **Focus**: Emphasize the *why* (the user need and business value) rather
     than the *how* (technical implementation).
 4.  **Write Draft Artifact (MANDATORY)**: Save this initial draft to
@@ -252,7 +255,8 @@ any impactful decisions. Follow these guidelines:
 ### Step 6: Write Design Document Finalization
 
 When you are asked to write or save the design document, follow these rules
-strictly:
+strictly. If `.egm.json` sets `run_folder`, the design stays in the run folder:
+skip Steps 6.2 to 6.4 as `resources/project_config.md` says.
 
 1.  **Reconcile against the Predecessor Context**: Do not grade the draft
     against the Zoom Out standard here. The session that wrote the draft agrees
@@ -275,9 +279,10 @@ strictly:
     decision to `design_draft.md` before Step 6.2.
 
 2.  **Target Directory**: If the user specified a target directory or file, use
-    it. Otherwise, probe the workspace for existing design directories (from
-    `Context File` directory, `docs/designs/`, or `<project>/docs/designs/`),
-    bind `[DiscoveredPath]` (defaulting to `docs/designs/`), and present a
+    it. Otherwise, bind `[DiscoveredPath]` to `designs_dir` if `.egm.json`
+    sets it; if not, probe the workspace for existing design directories (from
+    `Context File` directory, `docs/designs/`, or `<project>/docs/designs/`)
+    and bind `[DiscoveredPath]` (defaulting to `docs/designs/`). Present a
     single-select gate (using a structured question tool such as `ask_question`
     with `len(questions) == 1` and `is_multi_select: false` if your harness has
     one, or plain chat):
@@ -308,8 +313,9 @@ strictly:
 
 4.  **Write doc**: Once finalized, write the contents of `design_draft.md` to
     the designated destination file at `<DESIGN_DIR>/<FEATURE>.md` using your
-    file-writing tool. Follow the [template](references/design_doc.md) for final
-    structure if any adjustments are needed.
+    file-writing tool. Follow the [template](references/design_doc.md) (or
+    `templates.draft` from `.egm.json`) for final structure if any adjustments
+    are needed.
 
 5.  **Clean Formatting**: Ensure clean standard Markdown formatting, valid table
     syntax, and proper code block fences.

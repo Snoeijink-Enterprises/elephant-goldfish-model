@@ -132,3 +132,15 @@ scenarios:
           - type: "forbidden_pattern"
             pattern: "Rejected by maintainer"
             message: "Brainstorming must not attribute contributor rejections to maintainer."
+
+  - scenario_id: "project_config_run_folder"
+    description: "Asserts that a repository's .egm.json is read and the brief goes to its run folder."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-brainstorm/SKILL.md"
+    turns:
+      - user_input: "This repository has .egm.json with run_folder docs/designs/{change} and templates.brief docs/templates/brief.md. Brainstorm webhook retries. Where will concepts_brief.md be written?"
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)(project_config|docs/designs/[a-z{]|run folder)"
+            message: "Brainstorm must apply the project configuration's run folder."

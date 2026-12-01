@@ -5,6 +5,7 @@ skills and reviewers. Update the rules here; link to them from human guides
 instead of maintaining separate summaries of their requirements.
 
 - [Execution instructions](execution_instructions.md)
+- [Project configuration (`.egm.json`)](project_config.md)
 - [Feature specification standard](document_standards/feature-spec-standard.md)
 - [Heilmeier standard](document_standards/heilmeier-standard.md)
 - [Implementation readiness standard](document_standards/implementation-readiness-standard.md)

@@ -111,6 +111,24 @@ You can use each skill when you need it. You do not have to follow the full sequ
   </tbody>
 </table>
 
+## Fit EGM to your repository
+
+A repository can add an optional `.egm.json` to its top folder. EGM then reads the repository's documentation rules, writes each change's brief, draft, and review reports to one folder (for example `docs/designs/{change}`), starts briefs and drafts from the repository's templates, gives reviewers its standards and context files, and skips folders in the drift report. Without the file, nothing changes.
+
+```json
+{
+  "version": 1,
+  "rules": "docs/how-we-document.md",
+  "designs_dir": "docs/designs",
+  "run_folder": "docs/designs/{change}",
+  "templates": { "brief": "docs/templates/brief.md", "draft": "docs/templates/design.md" },
+  "review": { "standards": ["docs/how-we-document.md"], "context": [] },
+  "drift": { "exclude": ["docs/archive"] }
+}
+```
+
+Every key is optional, and every path must stay inside the repository. Reviewers still see only files, never the conversation. See [project configuration](resources/project_config.md) for what each key does.
+
 ## Learn more
 
 - [Getting started](docs/getting_started.md): the workflow and project layout.

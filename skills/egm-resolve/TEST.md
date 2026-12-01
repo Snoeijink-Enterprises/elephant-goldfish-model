@@ -10,3 +10,7 @@ When evaluating or exploring `egm-resolve` interactively in chat, verify:
 -   **Step 2 (Evaluate & Categorize):** Defends valid design choices with checkable evidence (`CONTEST`), gives the user refutations that no reviewed file supports (`ESCALATE`), drafts concrete repairs (`PROPOSE FIX`), and records Nits without a fix (`DECLINE`).
 -   **Step 3 (Report Fixes):** Generates `goldfish_review_report.md` artifact.
 -   **Step 4 (Resolution Gate):** Prompts the user with clear decision choices (Auto accept, Continue, Interactive breakdown) without modal popups, and executes approved file modifications.
+-   **Project configuration** (see
+    [`resources/project_config.md`](../../resources/project_config.md)):
+    Without `.egm.json`, writes `goldfish_review_report.md` as above. With
+    `run_folder`, reads and writes the reports in the target's run folder.

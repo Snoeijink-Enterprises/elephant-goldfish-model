@@ -31,7 +31,9 @@ folder. Resolve a relative path against the working directory. If a path from
 `AGENTS.md` resolves outside the working directory, after following symbolic
 links, ask the user to confirm it before creating the folder or writing there.
 If they decline or no one can confirm, use the working directory and say why.
-Create the folder if it does not exist.
+Create the folder if it does not exist. A repository's `.egm.json` can name a
+run folder instead; for the order when more than one rule names a folder, see
+`resources/project_config.md`.
 
 In ChatGPT Work, a skill may be exposed through a cloud resource identifier
 while supporting files live in the installed local bundle. Use the installed

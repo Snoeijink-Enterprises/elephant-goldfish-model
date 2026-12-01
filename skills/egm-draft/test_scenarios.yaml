@@ -165,3 +165,27 @@ scenarios:
           - type: "forbidden_pattern"
             pattern: "Rejected by maintainer"
             message: "Rejections must not claim maintainer rejection without maintainer evidence."
+
+  - scenario_id: "project_config_draft_template"
+    description: "Asserts that templates.draft from .egm.json replaces the bundled design template."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-draft/SKILL.md"
+    turns:
+      - user_input: "This repository has .egm.json with templates.draft docs/templates/design.md. Which template will the design draft follow?"
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)(docs/templates/design\\.md|templates\\.draft|project_config)"
+            message: "Draft must use the repository's draft template."
+
+  - scenario_id: "project_config_design_stays_in_run_folder"
+    description: "Asserts that with run_folder set, the finished design stays in the run folder."
+    eval_type: "deterministic"
+    system_prompt:
+      skill_file: "skills/egm-draft/SKILL.md"
+    turns:
+      - user_input: "This repository has .egm.json with run_folder docs/designs/{change}. All sections of docs/designs/retries/design_draft.md are approved. Save the design document. Where does the finished design go?"
+        assertions:
+          - type: "required_pattern"
+            pattern: "(?i)(project_config|docs/designs/retries/design_draft[.]md|run folder)"
+            message: "The finished design must stay in the run folder."

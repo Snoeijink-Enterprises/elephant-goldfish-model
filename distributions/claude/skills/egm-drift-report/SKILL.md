@@ -13,6 +13,8 @@ description: >-
 
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
+If the repository's top folder has `.egm.json`, read
+`resources/project_config.md` and apply it.
 
 When the user asks to detect drift across all designs or a set of READMEs, the
 goal is to identify all instances where the codebase has diverged or failed to
@@ -20,7 +22,8 @@ implement the specifications described by those designs or READMEs.
 
 1.  **Check Input**: Verify a directory containing design documents or READMEs
     is provided. If not provided, ask the user to specify the target directory.
-2.  **List Documents**: List all files in the design directory.
+2.  **List Documents**: List all files in the design directory. Skip the paths
+    in `drift.exclude` if `.egm.json` sets it.
 3.  **Analyze**: For EACH design document:
 
     *   **Contextualize**: Read the design document. Identify the intent,

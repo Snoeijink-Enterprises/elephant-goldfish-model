@@ -136,6 +136,11 @@ project files do not move. Claude Code reads a project `AGENTS.md` only when
 the project has no `CLAUDE.md`. To keep the files out of git, add the folder to
 `.gitignore`.
 
+A repository can also give every change its own folder with `run_folder` in
+`.egm.json` (see [project configuration](../resources/project_config.md)). A
+folder named in your prompt still wins, and the repository's `run_folder` wins
+over a line in an instructions file.
+
 ## Support Status & Contributing Other Harnesses
 
 **Antigravity CLI**, **Claude Code**, and **Codex** pass automated installation

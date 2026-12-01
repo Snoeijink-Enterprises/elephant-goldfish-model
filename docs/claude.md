@@ -36,6 +36,8 @@ instructions file resolves outside the working directory, after following
 symbolic links, ask the user to confirm it before creating the folder or
 writing there. If they decline or no one can confirm, use the working directory
 and say why. Create the folder if it does not exist.
+A repository's `.egm.json` can name a run folder instead; for the order when
+more than one rule names a folder, see `resources/project_config.md`.
 In Claude Code, `egm:egm-synthesizer` may spawn reviewers (nesting is allowed
 up to 3 levels by default), or the main context may dispatch reviewers directly.
 In Claude Cowork, subagents cannot spawn further subagents, so dispatch

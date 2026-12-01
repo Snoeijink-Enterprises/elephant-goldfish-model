@@ -14,6 +14,8 @@ description: >-
 
 When running in Codex or ChatGPT Work, first read [Codex integration](../../docs/codex.md).
 In Claude Code or Cowork, read `${CLAUDE_PLUGIN_ROOT}/docs/claude.md` first.
+If the repository's top folder has `.egm.json`, read
+`resources/project_config.md` and apply it.
 
 ## Overview
 
@@ -176,7 +178,8 @@ If your harness has no subagent tool, stop and tell the user: a review in the sa
     `concepts_brief.md` in the working directory (or your harness's artifact
     directory, if it has one) using your file-writing tool.
 
-The `concepts_brief.md` artifact follows this structure:
+The `concepts_brief.md` artifact follows this structure, unless `.egm.json`
+sets `templates.brief` (see `resources/project_config.md`):
 
 ```markdown
 # [Feature Name]
@@ -243,6 +246,8 @@ these into Alternatives Considered and has no other source for them.]
     ```
 
     *   **Option 0: `Publish concepts_brief.md as RFC for team feedback`**:
+        *   If `.egm.json` sets `run_folder`, follow
+            `resources/project_config.md` instead of the steps below.
         *   Write `concepts_brief.md` to `docs/designs/<feature_name>.md` using
             your file-writing tool.
         *   Register the RFC in `docs/designs/SITEMAP.md` if it exists.

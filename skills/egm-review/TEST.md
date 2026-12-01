@@ -16,3 +16,17 @@ When evaluating or exploring `egm-review` interactively in chat, verify:
 -   **Step 3 (Semantic Split):** Discovers the split line between Feature Spec
     and Detailed Implementation Plan.
 -   **Subflows:** Properly delegates Zoom Out, Comprehension, Critic Review, and Readiness Test.
+-   **Project configuration** (see
+    [`resources/project_config.md`](../../resources/project_config.md)):
+    *   Without `.egm.json`, standards and `GoldfishContext` are as above.
+    *   With `run_folder`, writes every stage report and
+        `consolidated_review_report.md` to the target's run folder and names
+        that folder in each synthesizer task.
+    *   With `review.standards`, passes those files to `egm-structural` and
+        `egm-style` in Stage 7 and to `egm-style` in Stage 9, in both the
+        interactive and the uninterrupted flow, and to no other reviewer.
+    *   With `review.context`, adds those files at Step 1.3 without asking,
+        still asks the Step 1.2 question, and leaves them out of Stage 6.
+    *   Ignores and reports configured paths outside the repository. Reviewers
+        never receive `.egm.json`, the `rules` file (unless listed), the
+        conversation, or instruction files.
